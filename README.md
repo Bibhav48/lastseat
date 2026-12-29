@@ -1,5 +1,7 @@
 # LastSeat
 
+[Run the live experiment](https://lastseat-orcin.vercel.app)
+
 How do 12 buyers get a confirmation for one seat when the database stores only one owner?
 
 LastSeat releases a crowd of buyers against one PostgreSQL row, then slows down the transaction trace so you can see the mistake. In the included [100-buyer run](public/traces/naive-100.json), 12 buyers read an empty seat and successfully committed an update. Only the last writer kept it.

@@ -1,6 +1,25 @@
 # Hosting LastSeat
 
-The proposed address is `lastseat.bibhavadhikari.com.np`. Use a separate Vercel project for this repository so the portfolio can link to the experiment without sharing its runtime or deployment.
+[Open LastSeat](https://lastseat-orcin.vercel.app) · [Vercel project](https://vercel.com/bibhav48s-projects/lastseat)
+
+LastSeat runs on the Vercel Hobby team with a dedicated Neon Free database in iad1. The integration supplies production environment variables. The local database remains independent. Git pushes do not trigger deployment.
+
+The project also has `lastseat.bibhavadhikari.com.np` assigned. Before sharing that URL, confirm the Cloudflare DNS-only CNAME and HTTPS with `vercel domains verify lastseat.bibhavadhikari.com.np`. The default Vercel URL works independently.
+
+## Release from a clean checkout
+
+The initial deployment used a clean archive of committed runtime files. To repeat it after testing and committing changes, run these commands from the repository root. This path omits scratch data, the offline export and local credentials.
+
+```sh
+set -eu
+release=$(mktemp -d)
+git archive HEAD api httpapi internal go.mod go.sum bun.lock index.html package.json public src art tsconfig.json vite.config.ts | tar -xf - -C "$release"
+(
+  cd "$release"
+  vercel link --project lastseat --scope bibhav48s-projects --yes
+  vercel deploy --prod --scope bibhav48s-projects --yes
+)
+```
 
 ## Two release options
 
