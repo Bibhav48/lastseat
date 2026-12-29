@@ -1,0 +1,33 @@
+{
+  "name": "lastseat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test:ui": "node scripts/check-ui.cjs",
+    "render:art": "node scripts/render-art.cjs",
+    "build": "tsc --noEmit && vite build",
+    "portable": "bun run build && bun scripts/portable.ts",
+    "serve": "bun scripts/local.ts local",
+    "record": "bun scripts/local.ts record",
+    "test": "go test ./... && bun test src"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "lucide-react": "^1.96.0",
+    "react": "19",
+    "react-dom": "19",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@types/three": "0.180.0",
+    "@vitejs/plugin-react": "5",
+    "playwright-core": "1",
+    "typescript": "5",
+    "vite": "7"
+  }
+}
