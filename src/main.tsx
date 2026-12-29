@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Check,
   CircleHelp,
@@ -476,9 +477,9 @@ function App() {
           seek={seek}
         />
         <footer>
-          <span>
-            Built by <a href="https://bibhavadhikari.com.np">Bibhav Adhikari</a>
-          </span>
+          <a className="portfolio-link" href="https://www.bibhavadhikari.com.np/">
+            Bibhav’s portfolio <ArrowUpRight aria-hidden="true" />
+          </a>
           <button onClick={() => setModal("help")}>
             <BookOpen />
             Under the hood <ChevronRight />

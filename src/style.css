@@ -732,10 +732,26 @@ footer svg {
 }
 footer {
   padding: 26px 1px 38px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-footer a,
 footer button {
   color: #a6a7ae;
+}
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #e4e4e8;
+  text-decoration: none;
+}
+.portfolio-link:hover {
+  background: #2b2c30;
+  color: white;
 }
 .player {
   gap: 14px;
