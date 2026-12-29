@@ -1,7 +1,7 @@
 package main
 
 import (
-	handler "lastseat.bibhavadhikari.com.np/internal/httpapi"
+	handler "lastseat.bibhavadhikari.com.np/httpapi"
 	"log"
 	"net/http"
 	"os"

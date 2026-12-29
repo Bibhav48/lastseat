@@ -1,7 +1,7 @@
 package handler
 
 import (
-	lab "lastseat.bibhavadhikari.com.np/internal/httpapi"
+	lab "lastseat.bibhavadhikari.com.np/httpapi"
 	"net/http"
 )
 

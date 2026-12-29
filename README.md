@@ -33,7 +33,7 @@ For a self-contained demo, just install dependencies and run `bun run portable`.
 
 ## What actually runs
 
-[React](src/main.tsx) submits a strategy, buyer count, checkout delay and dropout probability. The [Go handler](internal/httpapi/run.go) validates that input before starting the [experiment](internal/race/race.go).
+[React](src/main.tsx) submits a strategy, buyer count, checkout delay and dropout probability. The [Go handler](httpapi/run.go) validates that input before starting the [experiment](internal/race/race.go).
 
 - Each sale gets a unique row and a start gate. One goroutine per buyer waits for release. Buyers who drop out leave before acquiring a connection.
 - A pool of 12 connections per process bounds database concurrency. Each participating buyer uses a separate transaction at Read Committed isolation. A confirmation requires one affected row and a successful commit.
