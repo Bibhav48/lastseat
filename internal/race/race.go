@@ -71,12 +71,37 @@ func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	return pgxpool.NewWithConfig(ctx, cfg)
 }
 
+// Warm idle capacity before the start gate. A cold serverless instance would
+// otherwise give the first buyer a head start of several TLS handshakes.
+// Each ping releases its own connection, even if two sales start together.
+func warm(ctx context.Context, pool *pgxpool.Pool, buyers int) error {
+	target := min(int32(buyers), pool.Config().MaxConns)
+	if pool.Stat().TotalConns() >= target {
+		return nil
+	}
+	var group sync.WaitGroup
+	var first error
+	var once sync.Once
+	for range target {
+		group.Go(func() {
+			if err := pool.Ping(ctx); err != nil {
+				once.Do(func() { first = err })
+			}
+		})
+	}
+	group.Wait()
+	return first
+}
+
 func Run(ctx context.Context, pool *pgxpool.Pool, c Config) (Result, error) {
 	if !c.Valid(true) {
 		return Result{}, errors.New("invalid run")
 	}
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
+	if err := warm(ctx, pool, c.Buyers); err != nil {
+		return Result{}, err
+	}
 	var id string
 	_, err := pool.Exec(ctx, "DELETE FROM lastseat_runs WHERE created_at < now() - interval '1 hour'")
 	if err != nil {
